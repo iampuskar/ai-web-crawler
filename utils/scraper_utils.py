@@ -23,9 +23,12 @@ def get_browser_config() -> BrowserConfig:
     """
     # https://docs.crawl4ai.com/core/browser-crawler-config/
     return BrowserConfig(
-        browser_type="chromium",  # Type of browser to simulate
-        headless=False,  # Whether to run in headless mode (no GUI)
-        verbose=True,  # Enable verbose logging
+        browser_type="chromium",
+        headless=False,
+        verbose=True,
+        user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36",
+        viewport_width=1920,
+        viewport_height=1080,
     )
 
 
@@ -38,7 +41,7 @@ def get_llm_strategy() -> LLMExtractionStrategy:
     """
     # https://docs.crawl4ai.com/api/strategies/#llmextractionstrategy
     return LLMExtractionStrategy(
-        provider="groq/deepseek-r1-distill-llama-70b",  # Name of the LLM provider
+        provider="groq/llama-3.3-70b-versatile",  # Name of the LLM provider
         api_token=os.getenv("GROQ_API_KEY"),  # API token for authentication
         schema=Venue.model_json_schema(),  # JSON schema of the data model
         extraction_type="schema",  # Type of extraction to perform
@@ -116,7 +119,7 @@ async def fetch_and_process_page(
             - List[dict]: A list of processed venues from the page.
             - bool: A flag indicating if the "No Results Found" message was encountered.
     """
-    url = f"{base_url}?page={page_number}"
+    url = base_url if page_number == 1 else f"{base_url}?page={page_number}"
     print(f"Loading page {page_number}...")
 
     # Check if "No Results Found" message is present

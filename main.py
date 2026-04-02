@@ -59,7 +59,8 @@ async def crawl_venues():
             page_number += 1  # Move to the next page
 
             # Pause between requests to be polite and avoid rate limits
-            await asyncio.sleep(2)  # Adjust sleep time as needed
+            import random
+            await asyncio.sleep(random.uniform(12, 20))  # Adjust sleep time as needed
 
     # Save the collected venues to a CSV file
     if all_venues:
